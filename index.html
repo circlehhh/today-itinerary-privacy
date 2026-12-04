@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="今日行程表（发布者：circleh）隐私政策。说明本 Windows 桌面应用如何处理与你有关的信息。">
+  <title>今日行程表 隐私政策</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4f0;
+      --paper: #fffcf8;
+      --ink: #1c1b18;
+      --muted: #5c5954;
+      --line: #e4dfd6;
+      --accent: #3d5a4c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161513;
+        --paper: #1e1d1a;
+        --ink: #f3efe8;
+        --muted: #b3aea5;
+        --line: #3a3732;
+        --accent: #9dc4b0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      text-rendering: optimizeLegibility;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 3rem 1.4rem 4.5rem;
+    }
+    .sheet {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 2.2rem 1.8rem 2.6rem;
+    }
+    header p {
+      margin: 0 0 0.35rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+    }
+    .meta {
+      margin: 0 0 1.8rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 2rem 0 0.7rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    p { margin: 0.8rem 0; }
+    ul {
+      margin: 0.6rem 0 0.8rem;
+      padding-left: 1.3rem;
+    }
+    li { margin: 0.35rem 0; }
+    strong { font-weight: 650; }
+    pre {
+      margin: 0.9rem 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Sarasa Mono SC", "Microsoft YaHei Mono", Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    footer {
+      margin-top: 2.4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 640px) {
+      main { padding: 1.4rem 0.85rem 3rem; }
+      .sheet { padding: 1.5rem 1.15rem 2rem; border-radius: 12px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="sheet">
+      <header>
+        <p>Windows 桌面应用</p>
+        <h1>隐私政策</h1>
+        <p class="meta">发布者：circleh　·　产品名称：今日行程表<br>最近更新日期：2026年12月4日</p>
+      </header>
+
+      <p>本政策说明「今日行程表」如何处理与你有关的信息。请在使用本应用前阅读。</p>
+
+      <h2>我们收集什么</h2>
+      <p>本应用<strong>不要求创建账号</strong>，<strong>不提供云同步</strong>，<strong>不发送提醒</strong>，也<strong>不会把你的行程或外观设置上传到开发者的服务器</strong>。开发者不会通过本应用在远程侧采集、分析或出售你的个人数据。</p>
+      <p>你在应用里输入的行程（例如标题、备注、时间、完成状态）以及外观相关设置（例如浅色或深色、透明度、是否固定、窗口位置和大小）只会保存在<strong>这台电脑的本机存储</strong>中，用于下次打开时恢复。这些内容由你自己输入；应用不会在后台另行搜集通讯录、位置或其它系统账户信息。</p>
+      <p>本应用作为商店包装的桌面程序运行时，会使用系统为托管应用分配的本机目录来读写上述文件。源码里只通过 Electron 的 <code>app.getPath('userData')</code> 定位存档文件 <code>itinerary.json</code>，<strong>没有写死商店安装后的完整磁盘路径</strong>。因此，本文不能给出一个对所有设备都保证不变的商店版文件夹地址。安装之后，存档位于系统为该托管应用分配的本机目录中。</p>
+
+      <h2>文件夹安装版与商店安装版的数据是分开的</h2>
+      <p>如果你之前使用的是文件夹里直接运行的版本（不是从微软商店安装），行程文件通常在：</p>
+      <pre><code>%APPDATA%\today-itinerary\itinerary.json</code></pre>
+      <p>在资源管理器地址栏粘贴 <code>%APPDATA%\today-itinerary</code> 一般即可找到。请先退出应用再复制该文件进行备份。</p>
+      <p><strong>商店安装版通常不与文件夹版共用上述路径。</strong> 既有行程不会在安装商店版后自动出现或自动迁移。若你希望在商店版中继续使用以前的内容，需要自行备份，并在确认商店版实际保存位置后再考虑手动复制。请不要在应用正在运行时覆盖文件。</p>
+
+      <h2>本应用不会做的事</h2>
+      <ul>
+        <li>不建立在线账户，不登录第三方账号。</li>
+        <li>不同步到其它设备或云端。</li>
+        <li>不发送日程提醒或推送通知。</li>
+        <li>不内置广告，不使用分析或崩溃上报服务向开发者回传你的行程。</li>
+        <li>不要求网络连接即可记录和查看本机行程。第一次从商店安装或更新时，微软商店本身的下载行为由微软处理，不属于本应用向开发者服务器发送行程。</li>
+      </ul>
+
+      <h2>运行方式说明</h2>
+      <p>本应用是使用 Electron 打包的 Windows 桌面程序，在微软商店中以 MSIX / AppX 包分发，需要以完整信任方式运行所捆绑的桌面可执行文件（清单中的 <code>runFullTrust</code>）。这一能力是为了让桌面便签能够正常启动和运行，<strong>不是</strong>为了把你的行程发送到远程服务器。</p>
+      <p>安装目录中会附带 Electron 与 Chromium 的开源许可证文件（例如 <code>LICENSE</code>、<code>LICENSES.chromium.html</code>），供查阅第三方组件的许可条款。那些组件按各自许可证分发，并不改变「行程只存在本机、不发往开发者服务器」这一点。</p>
+
+      <h2>数据保留与删除</h2>
+      <p>只要你把行程留在这台电脑上，文件就会保留，直到你在应用里删除相应事项，或自行删除本机存档，或卸载应用并由系统清理该应用的本机数据。卸载后系统是否立即删除全部本地文件，以 Windows 对托管应用的实际处理为准；重要内容请提前自行备份。</p>
+
+      <h2>儿童</h2>
+      <p>本应用可供一般用户记录个人行程，不会专门向儿童收集个人信息，也不会要求任何人注册。</p>
+
+      <h2>政策变更</h2>
+      <p>若本政策有更新，发布者会在本页面公布更新后的正文。继续使用应用即表示你了解更新后的说明。建议偶尔回来查看。</p>
+
+      <h2>如何联系</h2>
+      <p>发布者显示名为 circleh。如需询问本政策或本应用的隐私做法，请使用微软商店产品页上由发布者填写的支持联系方式（若已提供），或发布者另行公布的联系渠道。</p>
+
+      <footer>
+        <p>发布者：circleh　·　产品：今日行程表　·　最近更新：2026年12月4日</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
